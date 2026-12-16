@@ -1,2 +1,5 @@
 # Astreline
-De l’illustration à l’animation 4K. Cinq versions d’Astreline dans Blender, avec les prompts, les rendus comparés, le rig et les scènes éditables.
+
+A Blender character study, from the first fixed pose to a two-shot 4K animation.
+
+[Original portrait](Projets/Astreline/V1/Rendus/Astreline.png) · [First scene](Projets/Astreline/V1/Astreline.blend)

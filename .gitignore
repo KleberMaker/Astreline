@@ -1,0 +1,12 @@
+# Blender backups and local output
+*.blend[0-9]*
+*.blend@
+*.blend~
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+/Projets/Astreline/*/Images/
+/Projets/Astreline/*/Etudes/Sequence/
+*.log
+/Projets/Astreline/Publication/
