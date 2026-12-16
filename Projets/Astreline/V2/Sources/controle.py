@@ -1,0 +1,5 @@
+render(cam('Pied   /   détail',(47,802,20),142,108,58,14),686,513,6,'Etudes/pied')
+render(cam('Main   /   détail',(289,204,8),111,82,16,48),686,513,6,'Etudes/main')
+render(front,815,966,6,'Etudes/bilan')
+render(closide,540,720,6,'Etudes/finProfil')
+render(close,615,820,9,'Etudes/finFace')

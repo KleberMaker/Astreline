@@ -1,0 +1,8 @@
+mod('poses');gesto();infoik()
+render(posecam,655,1010,7,'Etudes/pose0')
+render(cam('Détail',(42,228,31),420,391,31,3),781,721,7,'Etudes/pose1')
+facepose();render(clo3,630,789,7,'Etudes/pose2')
+closelids();render(close,579,723,8,'Etudes/pose3')
+reset()
+render(cam('Pied   /   détail',(47,802,20),142,108,58,14),686,513,6,'Etudes/pied2')
+render(front,863,1022,7,'Etudes/bilan2')
