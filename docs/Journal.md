@@ -6,7 +6,81 @@ This is a development record rather than a showcase of only the final render. Th
 
 [ V1 — initial pose ](#v1) · [ Orbit ](#orbit) · [ V2 — reference sheets and rig ](#v2) · [ V3 — face run ](#v3) · [ V4 — clothes ](#v4) · [ V5 — animation ](#v5)
 
+## Experimental record
+
+The project is a sequence of human-guided tests, not a controlled benchmark of AI models. Each saved revision changes a specific part of the production process. The hypotheses and acceptance criteria below are reconstructed from the user requests and surviving artifacts; they were not recorded as a pre-registered test protocol.
+
+### Test matrix
+
+| Run | Hypothesis and variable under test | Input / elements retained | Evidence and outcome | Decision |
+| --- | --- | --- | --- | --- |
+| [V1](#v1) | A new model built from an empty scene can reproduce the reference's silhouette, face, costume and light effects without a pre-existing face asset. | One posed concept; prior face-asset attempt explicitly rejected. | [Turnaround](../Projets/Astreline/V1/Rendus/Astreline-Trois-Vues.png); 383,929 base mesh polygons; no armature. Design established, but the rejected attempt is not preserved. | Test presentation with a camera orbit. A reusable character requires a new base. |
+| [Orbit](#orbit) | Camera movement and animated emission can demonstrate the static model from multiple angles without rebuilding it. | V1 character and fixed pose. | [192-frame video](https://raw.githubusercontent.com/KleberMaker/Astreline/main/Projets/Astreline/Travelling/Rendus/Astreline-Travelling.mp4), 8 s at 24 fps; staff and palm light curves. This is not a character-motion test. | Move to a rigged, more detailed character. |
+| [V2](#v2) | Separate orthographic body/head/hair references and a T-pose rig will make the character independently reusable and animatable. | Same design; three new construction sheets; costume intentionally deferred. | [Turnaround](../Projets/Astreline/V2/Rendus/Astreline-V2-Trois-Vues.png), [gesture](../Projets/Astreline/V2/Rendus/Astreline-V2-Geste.png), 74 bones. The face remains imperfect, with a visibly detached-looking ear. | Keep the rigged base; isolate a face-only correction. |
+| [V3](#v3) | Concentrating one iteration on the head will resolve ear attachment and improve facial anatomy without changing the body or hairstyle. | V2 rig, body and hair; bare-head reference; hair hidden for inspection. | [Ear sequence](images/iterations/v3-ear-run.jpg), [face sequence](images/iterations/v3-face-run.jpg), [expressions](../Projets/Astreline/V3/Rendus/Astreline-V3-Expressions.png). Main surface becomes 18,564 quads, zero triangles, one connected component and integrated ears. | Human approval to proceed with clothing; likeness still subjective. |
+| [V4](#v4) | Fitting the original costume to the improved rig can restore the design without discarding the V3 face. | V3 revised head, 74-bone rig and hairstyle; V1 costume inspiration. | [Clothed turnaround](../Projets/Astreline/V4/Rendus/Astreline-V4-Trois-Vues.png), [4K portrait](../Projets/Astreline/V4/Rendus/Astreline-V4-4K.png), reusable [dressed asset](../assets/Modeles/Personnages/Astreline/Revisions/V4/Astreline-V4-Asset.blend). Head topology is unchanged. | Use the dressed rig in a real character-animation test. |
+| [V5](#v5) | The dressed character and controls can support a short staff-and-hand performance in two cinematic shots. | V4 rig, costume, head and hair; staff and magical props. | [Final video](https://raw.githubusercontent.com/KleberMaker/Astreline/main/Projets/Astreline/V5/Rendus/Astreline-V5-Invocation-4K.mp4), 144 frames, 24 fps, 6 s, 2160 × 3840. [Wire preview](images/iterations/invocation-wire.gif); sampled action reuse check passed. | Finished demonstration; broader movement, collision and deformation tests remain open. |
+
+### Recorded geometry and rig changes
+
+| Metric (authored base geometry) | V1 | V2 | V3 | V4 | V5 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Total character mesh polygons | 383,929 | 313,682 | 306,462 | 589,872 | 590,088 |
+| Main head polygons | 83,232 | 31,906 | 18,564 | 18,564 | 18,564 |
+| Main head triangles | 0 | 416 | 0 | 0 | 0 |
+| Mesh objects | 525 | 287 | 223 | 1,045 | 1,072 |
+| Armature bones | 0 | 74 | 74 | 74 | 74 |
+| Hair polygons | 74,204 | 171,108 | 171,108 | 171,108 | 171,108 |
+| Body, hands and seams | 15,076 | 53,290 | 53,290 | 53,290 | 53,290 |
+
+Source: [mesh inventory](mesh-inventory.csv), [measured mesh atlas](Mesh.md#measured-geometry) and the [Blender release check](Blender.md#verification). Counts exclude evaluated subdivision, bevels and curve tessellation. V1 is a posed clothed construction; V2 and V3 omit the costume; V4 and V5 include it. Consequently, the total polygon changes are scope changes, not a universal quality or optimization score. The orbit uses V1 and has no separate comparable character inventory.
+
+- **V1 → V2:** a different construction method and geometry scope, not merely a mesh reduction. The main head shrinks and the body/rig becomes a separately reusable asset.
+- **V2 → V3:** the clearest targeted comparison. The main head loses 13,342 polygons (41.8%), the 416 triangles are eliminated, and the head-related mesh group drops by 7,220 polygons. The hair, body group and bone counts stay the same. The release checker also measured 31,901 → 18,730 main-head vertices, six → four boundary groups and 414 → 336 boundary edges. Four openings remain at the neck, mouth and eyelids.
+- **V3 → V4:** the costume and accessories return; the scene adds 283,410 base mesh polygons. This is expected for the expanded scope. The body group, hair and main-head counts remain unchanged.
+- **V4 → V5:** the geometry count is largely retained (+216 base polygons, all in the staff/magic group); motion, cameras and effects are the main variables. V5 was sampled at frame 119, other revisions at frame 1. The reusable V4 action check compared 11 bones at 13 sample frames, with a maximum measured position difference of 0.00013 mm relative to the V5 scene. That checks sampled motion equivalence, not deformation quality or collision-free playback.
+
+![Main head polygon counts by version](images/iterations/head-topology-budget.jpg)
+
+### Observed production windows
+
+All time values below are local file modification timestamps from the original production folder on **16 December 2026**, measured from the earliest retained artifact in each run to the designated final render. They are approximate artifact windows, not session logs, AI inference time, active human time or render-only durations. Files could have been overwritten, copied or produced outside these windows. Later publication work and GIF conversions are excluded.
+
+| Run | Earliest retained artifact | Final render timestamp | Observed span |
+| --- | --- | --- | ---: |
+| V1 | 16:59:03 — `read.py` | 17:26:41 — portrait / turnaround | 27 min 38 s |
+| Orbit | 17:28:14 — `perf.py` | 17:40:10 — travelling MP4 | 11 min 56 s |
+| V2 | 18:04:23 — `cran0.png` | 18:29:31 — four final studies | 25 min 08 s |
+| V3 | 19:39:00 — `avant.png` | 20:11:19 — four final studies | 32 min 19 s |
+| V4 | 20:21:39 — `outils.py` | 20:39:55 — portrait / turnaround | 18 min 16 s |
+| V5 | 20:53:43 — `start.py` | 21:17:14 — 4K invocation MP4 | 23 min 31 s |
+
+These intervals sum to about 2 h 19 min across the six artifact windows. The gaps between runs, reference generation, prior rejected attempts and post-production are not included. No claim is made about cost or efficiency.
+
+### Estimated token use and API equivalent
+
+[![Production budget by version](images/iterations/api-budget.svg)](Costs.md)
+
+The [request-by-request budget](Costs.md#by-request) models a replay using GPT-6.3 Astra. It separates production from later GIFs, replies and publication. The central production scenario totals **2.55 million tokens and €15.86**. The sensitivity scenarios span **€8.82–€45.03**. Historical usage remains unknown. The [calculation assumptions](Costs.md#evidence-and-assumptions) and [CSV](api-budget.csv) make the allocations auditable.
+
+### Tools, model identity and limitations
+
+| Run | Tool instruction in the recovered prompts | Workflow evidenced by the files | AI model / effort / tokens |
+| --- | --- | --- | --- |
+| V1 | SVG & 3D Design requested; empty-scene restart required. | Blender Python geometry and render scripts. | Not recorded |
+| Orbit | Animate camera and light effects. | Blender camera and emission curves; video assembly. | Not recorded |
+| V2 | User asked whether the plugin was used. | New construction sheets, Blender body/face/hair, rig and gesture scripts. | Not recorded |
+| V3 | SVG & 3D Design expressly requested for head-only work. | Blender Python topology repair, iterative renders and expression controls. | Not recorded |
+| V4 | Dress the revised model and render it. | Blender garment fitting, rig and studio scripts. | Not recorded |
+| V5 | Animate staff and hands; 2–3 seconds per shot. | Blender motion, camera, light, spell, render and encoding scripts. | Not recorded |
+
+The saved artifacts were verified in Blender 5.3.0. The plugin requests are **not proof** of plugin invocation, and no reliable per-run model identity, reasoning setting, token counts, API pricing or cost logs were recovered. No numeric likeness score or blind human evaluation was recorded. Do not infer these values from file size, timestamp windows or polygon counts.
+
+The human feedback did drive the scope of each run: the original face-asset approach was rejected, the ear defect was highlighted, and V3 was explicitly accepted as sufficient to proceed to clothing. Progression to the next task is documented separately from independent technical acceptance.
+
 ## V1
+
+[Estimated production budget](Costs.md#by-request) · 579,518 tokens · €3.99 at the central API rate assumptions.
 
 ### Exchange: create the character from one reference
 
@@ -40,6 +114,8 @@ The request was repeated with an explicit preference for **SVG & 3D Design**.
 
 ## Orbit
 
+[Estimated production budget](Costs.md#by-request) · 109,597 tokens · €0.80 at the central API rate assumptions.
+
 ### Exchange: make the static model move visually
 
 **Kléber**
@@ -59,6 +135,8 @@ Retain V1's body pose; make the camera travel around the figure, animate the cry
 [Orbit scene](../Projets/Astreline/Travelling/Astreline-Travelling.blend) · [Camera and light curves](../Projets/Astreline/Travelling/orbit.py)
 
 ## V2
+
+[Estimated production budget](Costs.md#by-request) · 623,723 tokens · €3.95 at the central API rate assumptions.
 
 ### Exchange: improve the model and make it reusable
 
@@ -112,6 +190,8 @@ That question is retained because tool choice was part of the collaboration. The
 
 ## V3
 
+[Estimated production budget](Costs.md#by-request) · 566,628 tokens · €3.08 at the central API rate assumptions.
+
 ### Exchange: a dedicated face-only run
 
 **Kléber**
@@ -163,6 +243,8 @@ The V3 head has 18,730 vertices and 18,564 quads in one connected surface. Four 
 
 ## V4
 
+[Estimated production budget](Costs.md#by-request) · 376,100 tokens · €2.30 at the central API rate assumptions.
+
 ### Exchange: dress the improved character
 
 **Kléber**
@@ -186,6 +268,8 @@ The V1 design returns on the V3 rig: layered coat and cape, high collar, metalli
 [4K V4 portrait](../Projets/Astreline/V4/Rendus/Astreline-V4-4K.png) · [V4 presentation scene](../Projets/Astreline/V4/Astreline-V4.blend) · [Reusable dressed asset](../assets/Modeles/Personnages/Astreline/Revisions/V4/Astreline-V4-Asset.blend)
 
 ## V5
+
+[Estimated production budget](Costs.md#by-request) · 293,437 tokens · €1.75 at the central API rate assumptions.
 
 ### Exchange: animate the staff and hands
 
@@ -219,6 +303,23 @@ Both GIFs are lightweight six-second loop previews of the same animated scene.
 **Result.** The final character has the revised face, the rigged base, the fitted wardrobe and a six-second animated performance. The sequence is a rig and presentation test, rather than a verified production retopology or general-purpose motion library.
 
 [Final 4K animation](https://raw.githubusercontent.com/KleberMaker/Astreline/main/Projets/Astreline/V5/Rendus/Astreline-V5-Invocation-4K.mp4) · [V5 Blender scene](../Projets/Astreline/V5/Astreline-V5.blend) · [Standalone action](../assets/Animations/Personnages/Astreline/Astreline-Invocation-Action.blend)
+
+## Protocol for future iterations
+
+For each new version, append a dated experiment record before publishing. Preserve the previous scene as a separate version and keep the comparison views at matched focal length, pose, crop, lighting and resolution where the test permits. Separate direct measurements, human judgments and unknowns. Record failed trials as well as successful ones, and keep the same reference for comparisons unless the reference itself is the test variable.
+
+| Field | Record for each new test |
+| --- | --- |
+| ID, date and parent | Version, UTC/local timezone, preceding commit and scene. |
+| Hypothesis and acceptance criteria | One primary variable; explicitly list what should remain unchanged. Set measurable pass/fail conditions before the run. |
+| Prompt and feedback | Original prompt; corrections and human validation, with translations identified. |
+| Environment | Exact AI model and reasoning effort when exposed; Blender version, plugin version, tools actually invoked, source script and reference filenames. |
+| Resource use | Start/end timestamps, active inference, render duration, input/output/cached tokens and actual API cost when reported. Mark missing values as unavailable. |
+| Test design | Comparable front/profile/rear render, close-ups, neutral mesh view, relevant numerical checks and identical camera settings when possible. |
+| Observations | Before/after artifact links, measured values and units, human review plus failures or regressions. |
+| Decision | Pass, partial, fail or not tested; remaining defects and scope of the next iteration. |
+
+For a face-only run, use reference alignment, ear connectivity, boundary groups, topology counts and expression checks. For a rig run, use reproducible pose samples, deformation inspection and constraint checks. For animation, compare contact, intersections, motion continuity and timing across full playback. A lower polygon count alone is not a pass criterion.
 
 ---
 

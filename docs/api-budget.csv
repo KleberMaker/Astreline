@@ -1,0 +1,70 @@
+scope,stage,request,allocation,scenario,regular_input,cache_write,cache_read,output,total_tokens,USD,EUR
+Production,V1,Match the illustration and add glow,0.1,low,2610,510,14280,5345,22745,0.245492,0.229346
+Production,V1,Match the illustration and add glow,0.1,central,12600,900,36900,7552,57952,0.42664,0.39858
+Production,V1,Match the illustration and add glow,0.1,high,81840,1080,65880,11082,159882,1.135152,1.060493
+Production,V1,Repeat the brief with SVG & 3D Design,0.05,low,1305,255,7140,2673,11373,0.122766,0.114692
+Production,V1,Repeat the brief with SVG & 3D Design,0.05,central,6300,450,18450,3776,28976,0.21332,0.19929
+Production,V1,Repeat the brief with SVG & 3D Design,0.05,high,40920,540,32940,5541,79941,0.567576,0.530247
+Production,V1,Restart with an empty model and a custom face,0.85,low,22185,4335,121380,45436,193336,2.086822,1.949572
+Production,V1,Restart with an empty model and a custom face,0.85,central,107100,7650,313650,64190,492590,3.62636,3.387855
+Production,V1,Restart with an empty model and a custom face,0.85,high,695640,9180,559980,94197,1358997,9.648792,9.014193
+Production,Orbit,Move the camera and animate the light effects,1,low,5400,5100,25500,9745,45745,0.4942,0.461697
+Production,Orbit,Move the camera and animate the light effects,1,central,24000,9000,63000,13597,109597,0.85108,0.795105
+Production,Orbit,Move the camera and animate the light effects,1,high,145200,10800,108000,19760,283760,2.1032,1.964873
+Production,V2,Plan a more detailed rigged asset,0.05,low,1395,255,7650,2539,11839,0.11833,0.110547
+Production,V2,Plan a more detailed rigged asset,0.05,central,6900,450,20250,3586,31186,0.21124,0.197347
+Production,V2,Plan a more detailed rigged asset,0.05,high,46200,540,37260,5262,89262,0.600384,0.560897
+Production,V2,Use the three sheets and defer clothing,0.7,low,19530,3570,107100,35542,165742,1.65646,1.547515
+Production,V2,Use the three sheets and defer clothing,0.7,central,96600,6300,283500,50206,436606,2.95744,2.76293
+Production,V2,Use the three sheets and defer clothing,0.7,high,646800,7560,521640,73668,1249668,8.405376,7.852556
+Production,V2,Allow a complete restart if needed,0.25,low,6975,1275,38250,12694,59194,0.59161,0.5527
+Production,V2,Allow a complete restart if needed,0.25,central,34500,2250,101250,17931,155931,1.05624,0.986771
+Production,V2,Allow a complete restart if needed,0.25,high,231000,2700,186300,26310,446310,3.00192,2.804484
+Production,V3,"Focus on the head, floating ear and topology",1,low,24300,5100,132600,35884,197884,1.7338,1.619768
+Production,V3,"Focus on the head, floating ear and topology",1,central,129000,9000,378000,50628,566628,3.29832,3.08139
+Production,V3,"Focus on the head, floating ear and topology",1,high,871200,10800,702000,74218,1658218,10.32712,9.647907
+Production,V4,Add the costume and render,1,low,17100,5100,91800,28453,142453,1.36264,1.273019
+Production,V4,Add the costume and render,1,central,84000,9000,243000,40100,376100,2.4632,2.301196
+Production,V4,Add the costume and render,1,high,541200,10800,432000,58735,1042735,6.9598,6.502055
+Production,V5,Animate the hands and staff,0.8,low,10800,4080,57120,16741,88741,0.819688,0.765777
+Production,V5,Animate the hands and staff,0.8,central,52800,7200,151200,23550,234750,1.49688,1.39843
+Production,V5,Animate the hands and staff,0.8,high,348480,8640,276480,34444,668044,4.362592,4.075665
+Production,V5,Allow two to three seconds for each shot,0.2,low,2700,1020,14280,4185,22185,0.204912,0.191435
+Production,V5,Allow two to three seconds for each shot,0.2,central,13200,1800,37800,5887,58687,0.3742,0.349589
+Production,V5,Allow two to three seconds for each shot,0.2,high,87120,2160,69120,8611,167011,1.090648,1.018916
+Additional,V2,Check whether the plugin was used,,low,6000,0,0,150,6150,0.054,0.050448
+Additional,V2,Check whether the plugin was used,,central,12000,0,0,250,12250,0.106,0.099028
+Additional,V2,Check whether the plugin was used,,high,26400,10800,10800,400,48400,0.33952,0.31719
+Additional,GitHub,"Prepare comparisons, prompts and repository files",,low,5400,5100,25500,7800,43800,0.4164,0.389013
+Additional,GitHub,"Prepare comparisons, prompts and repository files",,central,30000,9000,81000,13000,133000,0.8824,0.824365
+Additional,GitHub,"Prepare comparisons, prompts and repository files",,high,211200,10800,162000,20800,404800,2.6944,2.51719
+Additional,GitHub,Create the public repository and publish,,low,3600,5100,15300,1800,25800,0.15792,0.147534
+Additional,GitHub,Create the public repository and publish,,central,18000,9000,45000,3000,75000,0.372,0.347534
+Additional,GitHub,Create the public repository and publish,,high,132000,10800,97200,4800,244800,1.39488,1.303139
+Additional,GitHub,Switch the documentation to English,,low,1800,5100,5100,3300,15300,0.19944,0.186323
+Additional,GitHub,Switch the documentation to English,,central,12000,9000,27000,5500,53500,0.4168,0.389387
+Additional,GitHub,Switch the documentation to English,,high,79200,10800,54000,8800,152800,1.1152,1.041854
+Additional,V5,Convert the animation to a GIF,,low,6000,0,0,480,6480,0.0672,0.06278
+Additional,V5,Convert the animation to a GIF,,central,6000,9000,9000,800,24800,0.1736,0.162182
+Additional,V5,Convert the animation to a GIF,,high,39600,10800,21600,1280,73280,0.48464,0.452765
+Additional,V5,Export a 1080p GIF,,low,6000,0,0,420,6420,0.0648,0.060538
+Additional,V5,Export a 1080p GIF,,central,6000,9000,9000,700,24700,0.1696,0.158445
+Additional,V5,Export a 1080p GIF,,high,39600,10800,21600,1120,73120,0.47824,0.446786
+Additional,V5,Render and encode the wireframe GIF,,low,3600,5100,15300,3000,27000,0.20592,0.192377
+Additional,V5,Render and encode the wireframe GIF,,central,18000,9000,45000,5000,77000,0.452,0.422272
+Additional,V5,Render and encode the wireframe GIF,,high,132000,10800,97200,8000,248000,1.52288,1.42272
+Additional,GitHub,Expand the journal and render the mesh atlas,,low,9900,5100,51000,12300,78300,0.6426,0.600336
+Additional,GitHub,Expand the journal and render the mesh atlas,,central,54000,9000,153000,20500,236500,1.4032,1.310912
+Additional,GitHub,Expand the journal and render the mesh atlas,,high,382800,10800,302400,32800,728800,4.60336,4.300598
+Additional,GitHub,Confirm publication permissions,,low,6000,0,0,120,6120,0.0528,0.049327
+Additional,GitHub,Confirm publication permissions,,central,12000,0,0,200,12200,0.104,0.09716
+Additional,GitHub,Confirm publication permissions,,high,26400,10800,10800,320,48320,0.33632,0.3142
+Additional,GitHub,Review local Git layout and test coverage,,low,1800,5100,5100,900,12900,0.10344,0.096637
+Additional,GitHub,Review local Git layout and test coverage,,central,9000,9000,18000,1500,37500,0.2292,0.214126
+Additional,GitHub,Review local Git layout and test coverage,,high,66000,10800,43200,2400,122400,0.74928,0.7
+Additional,GitHub,Set up local Git and document the experiments,,low,4500,5100,20400,3900,33900,0.25116,0.234641
+Additional,GitHub,Set up local Git and document the experiments,,central,24000,9000,63000,6500,102500,0.5672,0.529895
+Additional,GitHub,Set up local Git and document the experiments,,high,171600,10800,129600,10400,322400,1.94864,1.820478
+Additional,GitHub,Estimate token use and API cost,,low,3600,5100,15300,3000,27000,0.20592,0.192377
+Additional,GitHub,Estimate token use and API cost,,central,18000,9000,45000,5000,77000,0.452,0.422272
+Additional,GitHub,Estimate token use and API cost,,high,132000,10800,97200,8000,248000,1.52288,1.42272

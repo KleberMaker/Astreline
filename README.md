@@ -4,7 +4,7 @@ An iterative Blender study documenting a human–AI collaboration. Each version 
 
 This repository keeps the five saved versions, reference sheets, intermediate studies, native Blender scenes and the final two-shot animation.
 
-[Read the complete conversation and iteration journal](docs/Journal.md) · [Inspect all component meshes](docs/Mesh.md) · [Open the Blender guide](docs/Blender.md)
+[Read the complete conversation and iteration journal](docs/Journal.md) · [Experimental record and test matrix](docs/Journal.md#experimental-record) · [Inspect all component meshes](docs/Mesh.md) · [Token estimates and API costs](docs/Costs.md) · [Open the Blender guide](docs/Blender.md)
 
 ## 1. Compare every version
 
@@ -22,6 +22,14 @@ The portraits use the original scene materials and broadly matched close-up fram
 | [V3 · Dedicated face run](docs/Journal.md#v3) | “Focus exclusively on the face and head. The ear looks like it is half floating.” | Integrated ear topology, adjusted facial features and expression checks. | [V3](Projets/Astreline/V3/Astreline-V3.blend) |
 | [V4 · Costume](docs/Journal.md#v4) | “That's better. Add the clothes and make a render.” | A fitted costume and staff on the V3 rig, retaining the revised face. | [V4](Projets/Astreline/V4/Astreline-V4.blend) |
 | [V5 · Animation](docs/Journal.md#v5) | “She moves her staff and hands… take your time, 2–3 seconds per shot.” | Six seconds of character animation, two cameras and an animated crystal spell. | [V5](Projets/Astreline/V5/Astreline-V5.blend) |
+
+### Estimated API cost by stage
+
+[![Estimated token use and API equivalent for five versions and the orbit](docs/images/iterations/api-budget.svg)](docs/Costs.md)
+
+The central GPT-6.3 Astra simulation gives **2.55 million tokens and €15.86** for production, including the orbit. Additional GIFs, follow-up questions and publication work bring the total to **€20.84**. These are hypothetical reproduction costs. The original sessions have no recoverable billing records.
+
+[Compare each request and the low, central and high scenarios](docs/Costs.md#by-request) · [Download the CSV](docs/api-budget.csv)
 
 ## 2. The feedback loop
 
@@ -94,6 +102,7 @@ See the [same V5 animation in wireframe](docs/Mesh.md#animation-with-the-mesh-ex
 ## 4. The complete development journal
 
 - [Conversation and evidence, V1–V5](docs/Journal.md): English translations of the user prompts, the response evidenced by files, intermediate renders and what prompted the next revision.
+- [Experimental record](docs/Journal.md#experimental-record): hypotheses, controlled variables, observed results, geometry measurements, artifact time windows and tool provenance. [Future test protocol](docs/Journal.md#protocol-for-future-iterations).
 - [Mesh atlas and measurements](docs/Mesh.md): equivalent component views and a [CSV inventory](docs/mesh-inventory.csv).
 - [Blender guide](docs/Blender.md): rig, expressions, actions and source scripts.
 
