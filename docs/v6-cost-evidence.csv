@@ -1,0 +1,27 @@
+stage,work,python_files,code_units,first_seen_line_units,study_pngs
+C01,Head assembly and alignment,7,4089,3924,8
+C02,Skull and lower face,4,2588,1880,6
+C03,Orbits and cheeks,4,3056,1377,7
+C04,"Nose, lips and chin",4,2629,843,6
+C05,Eyelids and first studio portrait,5,7699,5853,12
+C06,Braid and motion test,5,7306,6779,8
+C07,Continuous transitions across the face,10,25689,13845,38
+C08,Jaw and lip corners,8,23290,5519,34
+C09,Jaw silhouette,7,24587,4084,21
+C10,Lip projection,8,22474,2481,32
+C11,"Detailed skin, brows and eyes",6,12198,11352,16
+C12,Hair and expression study,8,18720,16623,58
+C13,Stylized complexion and irises,5,8014,5833,28
+C14,Facial proportions,3,10131,7870,77
+C15,"Lips, skin and eye reflections",3,9068,3780,17
+C16,Gaze,2,9457,5361,26
+C17,Full body in T-pose,4,22850,21090,38
+C18,Graphite suit,2,14298,12368,45
+C19,Layered garments and motion,6,36112,33409,61
+C20,Accessories and trim,6,34150,21733,69
+C21,"Woven cloth, embroidery and patina",2,5952,4771,8
+C22,Braid and jewelry,2,7230,4926,10
+C23,"Body, fingers and costume rig",2,10782,8242,23
+C24,"Staff, spell and animated shot",4,20674,14580,8
+HD,1080p video export,2,1554,591,3
+4K,4K cowboy still,1,1539,1184,6

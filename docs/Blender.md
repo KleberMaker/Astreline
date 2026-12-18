@@ -1,5 +1,7 @@
 [Astreline](../README.md) / [Conversation journal](Journal.md) · [Mesh atlas](Mesh.md) / **Blender guide**
 
+**V6** · [Open the animated wardrobe study](V6.md#open-the-blender-study) with its geometry library. The rig controls below apply to the earlier builds.
+
 # Working with Astreline
 
 All files were checked in **Blender 5.3.0**. Open a scene for its cameras and lighting. Choose a character asset to pose the model in a new scene. The files are self-contained and use native Blender data. The Python scripts are optional.
@@ -90,4 +92,3 @@ These are the Blender Python scripts used during production. Start from the save
 The `Etudes` directories contain the thumbnails used for Blender asset previews. Intermediate render sequences are excluded. [rendu.py](../Projets/Astreline/V5/Sources/rendu.py) produces the V5 frame sequence. [assemblage.py](../Projets/Astreline/V5/Sources/assemblage.py) encodes it into the final MP4.
 
 [Back to overview](../README.md) · [See the prompts and renders](Journal.md)
-

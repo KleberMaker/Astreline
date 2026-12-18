@@ -1,12 +1,71 @@
-# Astreline — from reference image to animated character
+# Astreline · Six versions of a Blender character
 
-An iterative Blender study documenting a human–AI collaboration. Each version follows a request from Kléber, a modeling or animation pass, a visual check and a decision about what to improve next.
+[![Astreline V6 holding the staff and casting a spell above her palm. Open the full 3840 × 2160 still.](docs/images/v6/invocation.jpg)](Projets/Astreline/V6/Rendus/Astreline-V6-C24-Invocation-Cowboy-4K.png)
 
-This repository keeps the five saved versions, reference sheets, intermediate studies, native Blender scenes and the final two-shot animation.
+**[Download the before/after slider · FR / EN](https://github.com/KleberMaker/Astreline/raw/refs/heads/main/docs/Astreline-Compare.html?download=1)** · [1080p film](https://raw.githubusercontent.com/KleberMaker/Astreline/main/Projets/Astreline/V6/Rendus/Astreline-V6-C24-Invocation-1080p.mp4) · [4K still](Projets/Astreline/V6/Rendus/Astreline-V6-C24-Invocation-Cowboy-4K.png) · [Blender study](docs/V6.md#open-the-blender-study)
 
-[Read the complete conversation and iteration journal](docs/Journal.md) · [Experimental record and test matrix](docs/Journal.md#experimental-record) · [Inspect all component meshes](docs/Mesh.md) · [Token estimates and API costs](docs/Costs.md) · [Open the Blender guide](docs/Blender.md)
+Kléber's most useful correction was surprisingly small. The chin was already in the right place. The jaw was already wide enough. A short hollow just behind the chin made the profile look wrong. Correcting it moved only **5.1%** of the head vertices by more than 0.01 mm.
 
-## 1. Compare every version
+This project documents how those reviews shaped Astreline. V4 established the dressed character, V5 put her in motion, and V6 started over from the references with a MetaHuman face. V6 has **24 saved checkpoints**. Each has a visual record, a decision and a modeled API budget.
+
+## Compare V4 and V6
+
+[![Animated preview of the V4 to C24 portrait comparison. Click to download the interactive viewer.](docs/images/v6/slider.gif)](https://github.com/KleberMaker/Astreline/raw/refs/heads/main/docs/Astreline-Compare.html?download=1)
+
+Open **[Astreline-Compare.html](docs/Astreline-Compare.html)** with GitHub’s **Download raw file** button, then open the saved file in a browser. The 15 comparisons work offline. Drag the divider or use the arrow keys. Double-click a detail to zoom. The portraits are aligned on the eyes. Pose, camera and light still differ.
+
+| Start here | What you can inspect |
+| --- | --- |
+| [All 24 checkpoints](docs/V6.md) | Each review from the first head to the animated staff, with one render per step |
+| [Mesh atlas](docs/V6-Mesh.md) | Wireframes, heat maps, 36 scene inventories and 23 consecutive comparisons |
+| [Skin and cloth](docs/V6-Details.md) | Eye reflections, lip corners, damask, metal thread, buckles and glove stitching |
+| [Animation](docs/V6-Motion.md) | Synchronized playback, expression tests, the sleeve repair and the timing of the spell |
+| [API cost scenarios](docs/V6-Costs.md) | Low, central and high estimates by checkpoint, assumptions, CSVs and calculation code |
+| [V1–V5 journal](docs/Journal.md) | The original requests and the first five builds |
+
+## Where did 480,000 more polygons go?
+
+[![The V4 and V6 character cages, from the fitted base to the dressed figure.](docs/images/v6/mesh/bodies.jpg)](docs/V6-Mesh.md)
+
+The character inventory grew from **589,872** base polygons in V4 to **1,069,872** in C24. Clothing accounts for 379,787 of the increase under the [published grouping](docs/V6-Mesh.md). The head itself went from 18,564 to 24,002 quads. Inside V6, every head retained the same polygon connections.
+
+[![Four maps of the base head show the extent of the cheek, broad volume, jaw and lip edits.](docs/images/v6/mesh/changes.jpg)](docs/V6-Mesh.md#how-broad-was-each-edit)
+
+The broad C07 correction affected 23,669 vertices. The C09 jaw correction affected 1,218. The colour scale resets for each image. Use the [measured distances](docs/v6-mesh-displacement.csv) to compare magnitudes.
+
+## When the polygon count stayed still
+
+[![Shoulder construction and close-up comparison of the cape's trim and embroidery.](docs/images/v6/detail/cloth.jpg)](docs/V6-Details.md#cloth)
+
+C20 and C21 both have **997,017 polygons and 45 assigned materials**. Follow the gold line on the cape in the close-ups. The textile pass gave the thread fine ridges and the violet cloth a woven motif. That pass represents **€0.68** in the central API simulation.
+
+## One gesture, two ways to film it
+
+[![V5 on the left cuts at three seconds. V6 on the right follows the entire gesture in one continuous shot.](docs/images/v6/motion/invocation.gif)](docs/V6-Motion.md)
+
+The preview compares the first 5.5 seconds at equal elapsed time. V5 moves closer for the palm reveal. V6 keeps the feet, staff and hem in view. [Compare the two films at 24 fps](docs/V6-Motion.md) or [inspect the rig in Blender](docs/V6.md#open-the-blender-study).
+
+## What the iterations might cost
+
+[![Estimated API costs for both production paths.](docs/images/v6/cost/api-comparison.svg)](docs/V6-Costs.md)
+
+| Comparable task | Earlier run | V6 |
+| --- | ---: | ---: |
+| Clothing and trim | V4 · €2.30 | C18–22 · €9.98 |
+| Rig and performance | V5 · €1.75 | C23–24 · €3.10 |
+| Production path | V1–5 including orbit · €15.86 | C01–24 · €35.86 |
+
+**These are modeled API costs. Actual spend is unknown.** V4 worked on an existing rig, whereas V6 rebuilt the character. The V6 estimate including the two export requests is **€36.43**, ranging from €19.80 to €105.48 across assumptions. This excludes local rendering, human time and publication. [See the method and the effect of reused code](docs/V6-Costs.md).
+
+---
+
+## The original builds · V1–V5
+
+The first five versions remain available with their reference sheets, intermediate studies, native Blender scenes and two-shot animation.
+
+[Conversation journal](docs/Journal.md) · [Experimental record](docs/Journal.md#experimental-record) · [Earlier mesh atlas](docs/Mesh.md) · [Earlier cost ledger](docs/Costs.md) · [Original Blender guide](docs/Blender.md)
+
+## 1. Compare V1 through V5
 
 [![Hair-on portraits from V1 through V5, rendered again from each saved Blender scene.](docs/images/iterations/portraits.jpg)](docs/images/iterations/portraits.jpg)
 
@@ -23,7 +82,7 @@ The portraits use the original scene materials and broadly matched close-up fram
 | [V4 · Costume](docs/Journal.md#v4) | “That's better. Add the clothes and make a render.” | A fitted costume and staff on the V3 rig, retaining the revised face. | [V4](Projets/Astreline/V4/Astreline-V4.blend) |
 | [V5 · Animation](docs/Journal.md#v5) | “She moves her staff and hands… take your time, 2–3 seconds per shot.” | Six seconds of character animation, two cameras and an animated crystal spell. | [V5](Projets/Astreline/V5/Astreline-V5.blend) |
 
-### Estimated API cost by stage
+### Earlier API estimates by stage
 
 [![Estimated token use and API equivalent for five versions and the orbit](docs/images/iterations/api-budget.svg)](docs/Costs.md)
 
@@ -99,14 +158,14 @@ See the [same V5 animation in wireframe](docs/Mesh.md#animation-with-the-mesh-ex
 
 [Open the illustrated mesh comparison atlas](docs/Mesh.md) for all these views on one page, mesh counts, interpretation and limitations. All figures represent the real saved models, not generated concept pictures.
 
-## 4. The complete development journal
+## 4. The V1–V5 development journal
 
 - [Conversation and evidence, V1–V5](docs/Journal.md): English translations of the user prompts, the response evidenced by files, intermediate renders and what prompted the next revision.
 - [Experimental record](docs/Journal.md#experimental-record): hypotheses, controlled variables, observed results, geometry measurements, artifact time windows and tool provenance. [Future test protocol](docs/Journal.md#protocol-for-future-iterations).
 - [Mesh atlas and measurements](docs/Mesh.md): equivalent component views and a [CSV inventory](docs/mesh-inventory.csv).
 - [Blender guide](docs/Blender.md): rig, expressions, actions and source scripts.
 
-## 5. Work with the final asset
+## 5. Work with the V4 and V5 assets
 
 [![A still from the second shot of the final V5 animation.](docs/images/cover.jpg)](https://raw.githubusercontent.com/KleberMaker/Astreline/main/Projets/Astreline/V5/Rendus/Astreline-V5-Invocation-4K.mp4)
 
@@ -115,5 +174,3 @@ See the [same V5 animation in wireframe](docs/Mesh.md#animation-with-the-mesh-ex
 - [Standalone invocation action](assets/Animations/Personnages/Astreline/Astreline-Invocation-Action.blend).
 
 No add-on is required for playback. The original filenames, rig identifiers and embedded production notes retain their French names. The journal translates the original French prompts; descriptions of the assistant's work are reconstructed from the preserved scenes, scripts and renders rather than presented as verbatim assistant messages.
-
-

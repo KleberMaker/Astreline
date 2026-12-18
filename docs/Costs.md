@@ -1,5 +1,7 @@
 [Astreline](../README.md) · [Experiment journal](Journal.md) · [Mesh atlas](Mesh.md)
 
+**V6 update** · [Compare all six versions and the V6 exports](V6-Costs.md). This page preserves the original V1–V5 ledger and its follow-ups.
+
 # Estimated token use and API cost
 
 **Budget simulation · 17 December 2026.** The original sessions have no recoverable API usage counters or per-run model records. These figures estimate the cost of reproducing the work with GPT-6.3 Astra. Actual consumption and historical spend remain unknown. ChatGPT subscription usage is separate from API billing.

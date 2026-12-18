@@ -1,5 +1,7 @@
 [Astreline](../README.md) / **Mesh atlas** · [Conversation journal](Journal.md) · [Blender guide](Blender.md)
 
+**New comparison** · [V4 versus V6 and the 24 V6 checkpoints](V6-Mesh.md) · [Interactive before and after](V6.md#try-the-before-and-after-slider)
+
 # Mesh comparison atlas — V1 to V5
 
 Each strip reads left to right from the first fixed-pose character to the animated version. Select an image to open its full-resolution contact sheet and zoom in on the actual polygon edges.
@@ -112,5 +114,3 @@ V3 reduces the main head polygon count by 41.8% compared with V2 and eliminates 
 - This is a geometric and visual comparison, not a verified deformation, manifold, UV or production-performance audit. The original reference matching and realism remain subjective.
 
 [Return to the iteration journal](Journal.md) · [Open the Blender scenes and rig guide](Blender.md)
-
-

@@ -1,5 +1,7 @@
 [Astreline](../README.md) / **Conversation and iteration journal** · [Mesh atlas](Mesh.md) · [Blender guide](Blender.md)
 
+**18 December 2026** · [V6 experiment record](#v6) · [Checkpoints C01–C24](V6.md) · [Before and after](V6.md#try-the-before-and-after-slider)
+
 # The conversation behind Astreline
 
 This is a development record rather than a showcase of only the final render. The exchanges below preserve the sequence of Kléber's requests, including the decision to restart the figure and the later feedback about the ear. The quotations are English translations of the original French messages. The assistant-side descriptions summarize the actual saved Blender scenes, Python scripts and renders; they are not verbatim recovered assistant replies. The tool preference was part of the prompts. The saved files alone do not establish which plugin was invoked in every run.
@@ -20,6 +22,7 @@ The project is a sequence of human-guided tests, not a controlled benchmark of A
 | [V3](#v3) | Concentrating one iteration on the head will resolve ear attachment and improve facial anatomy without changing the body or hairstyle. | V2 rig, body and hair; bare-head reference; hair hidden for inspection. | [Ear sequence](images/iterations/v3-ear-run.jpg), [face sequence](images/iterations/v3-face-run.jpg), [expressions](../Projets/Astreline/V3/Rendus/Astreline-V3-Expressions.png). Main surface becomes 18,564 quads, zero triangles, one connected component and integrated ears. | Human approval to proceed with clothing; likeness still subjective. |
 | [V4](#v4) | Fitting the original costume to the improved rig can restore the design without discarding the V3 face. | V3 revised head, 74-bone rig and hairstyle; V1 costume inspiration. | [Clothed turnaround](../Projets/Astreline/V4/Rendus/Astreline-V4-Trois-Vues.png), [4K portrait](../Projets/Astreline/V4/Rendus/Astreline-V4-4K.png), reusable [dressed asset](../assets/Modeles/Personnages/Astreline/Revisions/V4/Astreline-V4-Asset.blend). Head topology is unchanged. | Use the dressed rig in a real character-animation test. |
 | [V5](#v5) | The dressed character and controls can support a short staff-and-hand performance in two cinematic shots. | V4 rig, costume, head and hair; staff and magical props. | [Final video](https://raw.githubusercontent.com/KleberMaker/Astreline/main/Projets/Astreline/V5/Rendus/Astreline-V5-Invocation-4K.mp4), 144 frames, 24 fps, 6 s, 2160 × 3840. [Wire preview](images/iterations/invocation-wire.gif); sampled action reuse check passed. | Finished demonstration; broader movement, collision and deformation tests remain open. |
+| [V6](#v6) | Rebuild from the concept and an independent face base. Separate broad corrections from local and material edits. | [24 visual records](V6.md), 24,002 head quads throughout, [mesh measurements](V6-Mesh.md), [animation checks](V6-Motion.md). | The rig works for the filmed action. Test new poses for garment contacts. |
 
 ### Recorded geometry and rig changes
 
@@ -326,3 +329,20 @@ For a face-only run, use reference alignment, ear connectivity, boundary groups,
 [Continue to the component-by-component mesh atlas →](Mesh.md)
 
 
+## V6
+
+**Published 18 December 2026 · Independent rebuild.** The V6 instruction explicitly set V5 aside. The production record below summarizes the review sequence. The individual checkpoint images, the decisions and their cost scenarios are collected in the [V6 guide](V6.md).
+
+| Review | What Kléber asked to change | What the next review showed |
+| --- | --- | --- |
+| C01–06 | Start from the references with a MetaHuman head. Check the sockets, cheekbones and jaw before adding hair. | The first moving portrait exposed hard transitions between individual corrections. |
+| C07 | Blend the brow, cheek and lower face into their surroundings. | [Displacement maps](V6-Mesh.md#how-broad-was-each-edit) show a broad adjustment involving 98.4% of base vertices above the 0.01 mm threshold. |
+| C08–10 | Keep the chin and width. Follow the drawn jaw line. Bring the recessed lip corners forward. | [Profile and mouth views](images/v6/detail/structure.jpg) isolate the hollow behind the chin and the short dark creases at either end of the lips. |
+| C11–16 | Try a realistic complexion, then recover the stylised appearance and soften the glassy gaze. | [Same-feature crops](images/v6/detail/skin.jpg) document the change in texture, reflected light and iris colour. The C14 volume lattice changes the result despite identical base head coordinates. |
+| C17–22 | Match the T-pose and build an independent outfit with visible weave. | [The cape comparison](images/v6/detail/cloth.jpg) separates the material change from the earlier work on straps, soles and seams. |
+| C23–24 | Continue through the invocation and check the interaction of both hands. | [Playback](V6-Motion.md) exposed spikes during sleeve flexion. Turning off even thickness on the affected shells corrected them. A small glove overlap remains. |
+| Delivery | Render in 1080p, then make one 4K mid-thigh portrait with the spell visible. | [Landscape film](../Projets/Astreline/V6/Rendus/Astreline-V6-C24-Invocation-1080p.mp4) and [frame 73 still](../Projets/Astreline/V6/Rendus/Astreline-V6-C24-Invocation-Cowboy-4K.png) use separate camera framing. |
+
+**Controlled comparisons.** C08–09 uses a common profile crop. C15–16 uses the same eye detail framing. C20–21 uses matching textile views at different source resolutions. The V4 and V6 colour portraits differ in angle and lighting, so their overlay illustrates appearance without isolating the effect of geometry. The two performances align at elapsed time. They have different camera paths and poses.
+
+**What remains unknown.** There is no independent likeness score or recoverable per-call bill. [Low, central and high scenarios](V6-Costs.md) estimate the work from production artifacts. They cannot establish actual spending or separate every individual intervention.

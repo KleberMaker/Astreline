@@ -1,3 +1,5 @@
 VERSION 1
 7b5f2f96-db97-56f5-a12b-0df463250135:Modeles/Personnages:Personnages
 37aae1d7-3eeb-5141-9155-b7819204a0ef:Animations:Animations
+fc2eee72-c9b9-5bff-a2d8-5a31be295257:Materiaux:Materiaux
+2937ec39-79b6-5e33-8640-5852518dc024:Modeles/Accessoires:Accessoires
